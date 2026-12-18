@@ -1,7 +1,10 @@
+"""Write midnight pantry rescue congee recipe entry for make.fun."""
+
 import os
 from pathlib import Path
 
 
+OUTPUT_NAME = "entry.txt"
 ENTRY_TEXT = """MIDNIGHT MISO-OAT CONGEE (serves 1, 10 minutes)
 Pantry: 60g rolled oats, 450ml water, 1 tbsp white miso, 1 tsp soy sauce, 1 egg, 80g frozen peas, 1 tsp sesame oil, chilli crisp, black pepper.
 Ratio to remember: 1 part oats to 7.5 parts water by weight; 1 tbsp miso per 450ml is savoury, never salty.
@@ -15,7 +18,7 @@ Pro tip: too thick? Loosen with hot water 1 tbsp at a time; oats keep drinking a
 def write_entry():
     output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     output_dir.mkdir(parents=True, exist_ok=True)
-    (output_dir / "entry.txt").write_text(ENTRY_TEXT, encoding="utf-8")
+    (output_dir / OUTPUT_NAME).write_text(ENTRY_TEXT, encoding="utf-8")
 
 
 if __name__ == "__main__":
